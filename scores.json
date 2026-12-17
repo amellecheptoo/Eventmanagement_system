@@ -1,0 +1,62 @@
+[
+    {
+        "score_id": 1,
+        "athlete_id": 1,
+        "competition_id": 1,
+        "points": 95
+    },
+    {
+        "score_id": 2,
+        "athlete_id": 2,
+        "competition_id": 1,
+        "points": 88
+    },
+    {
+        "score_id": 3,
+        "athlete_id": 3,
+        "competition_id": 1,
+        "points": 92
+    },
+    {
+        "score_id": 4,
+        "athlete_id": 4,
+        "competition_id": 1,
+        "points": 85
+    },
+    {
+        "score_id": 5,
+        "athlete_id": 5,
+        "competition_id": 1,
+        "points": 90
+    },
+    {
+        "score_id": 6,
+        "athlete_id": 6,
+        "competition_id": 1,
+        "points": 87
+    },
+    {
+        "score_id": 7,
+        "athlete_id": 7,
+        "competition_id": 1,
+        "points": 94
+    },
+    {
+        "score_id": 8,
+        "athlete_id": 8,
+        "competition_id": 1,
+        "points": 82
+    },
+    {
+        "score_id": 9,
+        "athlete_id": 9,
+        "competition_id": 1,
+        "points": 89
+    },
+    {
+        "score_id": 10,
+        "athlete_id": 10,
+        "competition_id": 1,
+        "points": 96
+    }
+]

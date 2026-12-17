@@ -1,0 +1,110 @@
+[
+    {
+        "gym_id": 1,
+        "gym_name": "Genesis gym",
+        "location": "Berlin",
+        "contact": "123456789",
+        "athletes": [
+            {
+                "athlete_id": 1,
+                "name": "Amelle Tarus",
+                "age": 20,
+                "gender": "Female",
+                "gym_id": 1,
+                "scores": [
+                    95
+                ]
+            },
+            {
+                "athlete_id": 2,
+                "name": "Sarah Mwangi",
+                "age": 22,
+                "gender": "Female",
+                "gym_id": 1,
+                "scores": [
+                    88
+                ]
+            },
+            {
+                "athlete_id": 3,
+                "name": "Brian Otieno",
+                "age": 24,
+                "gender": "Male",
+                "gym_id": 1,
+                "scores": [
+                    92
+                ]
+            },
+            {
+                "athlete_id": 4,
+                "name": "Kevin Kamau",
+                "age": 21,
+                "gender": "Male",
+                "gym_id": 1,
+                "scores": [
+                    85
+                ]
+            },
+            {
+                "athlete_id": 5,
+                "name": "Grace Wanjiku",
+                "age": 23,
+                "gender": "Female",
+                "gym_id": 1,
+                "scores": [
+                    90
+                ]
+            },
+            {
+                "athlete_id": 6,
+                "name": "Daniel Kiptoo",
+                "age": 25,
+                "gender": "Male",
+                "gym_id": 1,
+                "scores": [
+                    87
+                ]
+            },
+            {
+                "athlete_id": 7,
+                "name": "Faith Achieng",
+                "age": 20,
+                "gender": "Female",
+                "gym_id": 1,
+                "scores": [
+                    94
+                ]
+            },
+            {
+                "athlete_id": 8,
+                "name": "David Mutua",
+                "age": 26,
+                "gender": "Male",
+                "gym_id": 1,
+                "scores": [
+                    82
+                ]
+            },
+            {
+                "athlete_id": 9,
+                "name": "Sharon Njeri",
+                "age": 22,
+                "gender": "Female",
+                "gym_id": 1,
+                "scores": [
+                    89
+                ]
+            },
+            {
+                "athlete_id": 10,
+                "name": "Michael Kibet",
+                "age": 24,
+                "gender": "Male",
+                "gym_id": 1,
+                "scores": [
+                    96
+                ]
+            }
+        ]
+    }
+]

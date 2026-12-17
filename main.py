@@ -11,6 +11,7 @@ from hiit_competition.models.competition import Competition
 from hiit_competition.models.team import Team
 from hiit_competition.models.workout import Workout
 from hiit_competition.models.score import Score
+from hiit_competition.storage.json_repository import JSONRepository
 
 
 # Application data
@@ -20,6 +21,102 @@ competitions = []
 teams = []
 workouts = []
 scores = []
+
+# JSON file storage
+gym_repository = JSONRepository("gyms.json")
+athlete_repository = JSONRepository("athletes.json")
+competition_repository = JSONRepository("competitions.json")
+team_repository = JSONRepository("teams.json")
+workout_repository = JSONRepository("workouts.json")
+score_repository = JSONRepository("scores.json")
+
+def convert_to_dict(item):
+    """Convert objects into data that can be stored in JSON."""
+    if isinstance(item, list):
+        return [convert_to_dict(value) for value in item]
+
+    if isinstance(item, dict):
+        return {
+            key: convert_to_dict(value)
+            for key, value in item.items()
+        }
+
+    if hasattr(item, "__dict__"):
+        return {
+            key: convert_to_dict(value)
+            for key, value in item.__dict__.items()
+        }
+
+    return item
+
+
+def save_all_data():
+    """Save all application data into JSON files."""
+    gym_repository.save_data(convert_to_dict(gyms))
+    athlete_repository.save_data(convert_to_dict(athletes))
+    competition_repository.save_data(convert_to_dict(competitions))
+    team_repository.save_data(convert_to_dict(teams))
+    workout_repository.save_data(convert_to_dict(workouts))
+    score_repository.save_data(convert_to_dict(scores))
+
+    print("All application data saved successfully.")
+
+def load_all_data():
+    """Load application data from JSON files."""
+
+    global gyms, athletes, competitions
+    global teams, workouts, scores
+
+    gym_data = gym_repository.load_data()
+    athlete_data = athlete_repository.load_data()
+    competition_data = competition_repository.load_data()
+    team_data = team_repository.load_data()
+    workout_data = workout_repository.load_data()
+    score_data = score_repository.load_data()
+
+    gyms = [
+        Gym(item["gym_id"], item["gym_name"],
+            item["location"], item["contact"])
+        for item in gym_data
+    ]
+
+    athletes = [
+        Athlete(item["athlete_id"], item["name"],
+                item["age"], item["gender"], item["gym_id"])
+        for item in athlete_data
+    ]
+
+    competitions = [
+        Competition(item["competition_id"], item["name"],
+                    item["date"], item["venue"])
+        for item in competition_data
+    ]
+
+    teams = [
+        Team(item["team_id"], item["team_name"], item["gym_name"])
+        for item in team_data
+    ]
+
+    workouts = [
+        Workout(item["workout_id"], item["name"],
+                item["description"], item["duration"])
+        for item in workout_data
+    ]
+
+    scores = [
+        Score(item["score_id"], item["athlete_id"],
+              item["competition_id"], item["points"])
+        for item in score_data
+    ]
+
+    # Reconnect athletes to their gyms.
+    for athlete in athletes:
+        for gym in gyms:
+            if athlete.gym_id == gym.gym_id:
+                gym.add_athlete(athlete)
+
+    print("Application data loaded successfully.")
+
 
 
 def display_menu():
@@ -351,6 +448,7 @@ def load_sample_data():
 
 def main():
     """Run the main application."""
+    load_all_data()
 
     while True:
         display_menu()
@@ -380,6 +478,7 @@ def main():
                 record_score()
 
             elif choice == "8":
+                save_all_data()
                 print("Thank you for using the HIIT system!")
                 break
 
