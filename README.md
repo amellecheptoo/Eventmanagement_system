@@ -125,4 +125,4 @@ The project demonstrates:
 ## 10. Author
 
 Developed as a Python programming project.
-# HIIT_INTERGYM_EVENTMANAGEMENTSYSTEM
+
