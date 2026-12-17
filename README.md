@@ -124,5 +124,5 @@ The project demonstrates:
 
 ## 10. Author
 
-Developed as a Python programming project.
+Developed as a Python programming project BY AMELLE CHEPTOO TARUS.
 
