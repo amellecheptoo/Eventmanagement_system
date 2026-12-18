@@ -9,12 +9,12 @@ class RegistrationService:
     """Manage competition registrations."""
 
     def __init__(self):
+        """Initialize the registration service."""
         self.registrations = []
 
     def create_registration(self, registration_id, team_id,
                             competition_id, date):
         """Create a new team registration."""
-
         registration = Registration(
             registration_id, team_id, competition_id, date
         )
@@ -22,11 +22,9 @@ class RegistrationService:
         self.registrations.append(registration)
         print("Registration created successfully.")
         return registration
-        
 
     def find_registration(self, registration_id):
         """Find a registration using its ID."""
-
         for registration in self.registrations:
             if registration.registration_id == registration_id:
                 return registration
@@ -35,7 +33,6 @@ class RegistrationService:
 
     def display_all_registrations(self):
         """Display all registrations."""
-
         if not self.registrations:
             print("No registrations available.")
         else:
@@ -44,7 +41,6 @@ class RegistrationService:
 
     def cancel_registration(self, registration_id):
         """Cancel an existing registration."""
-
         registration = self.find_registration(registration_id)
 
         if registration:

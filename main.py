@@ -339,15 +339,15 @@ def view_results():
         return
 
     for score in scores:
-     athlete = next(
-        (a for a in athletes if a.athlete_id == score.athlete_id),
-        None
-    )
+        athlete = next(
+            (a for a in athletes if a.athlete_id == score.athlete_id),
+            None
+        )
 
-    if athlete:
-        score.display_score(athlete.name)
-    else:
-        score.display_score()
+        if athlete:
+            score.display_score(athlete.name)
+        else:
+            score.display_score()
 
 
 def load_sample_data():

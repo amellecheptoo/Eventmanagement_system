@@ -1,7 +1,13 @@
+"""
+Score model for the HIIT Inter-Gym Competition System.
+"""
+
+
 class Score:
     """Manage scores awarded to athletes during competitions."""
 
     def __init__(self, score_id, athlete_id, competition_id, points):
+        """Initialize score details."""
         self.score_id = score_id
         self.athlete_id = athlete_id
         self.competition_id = competition_id
@@ -11,6 +17,11 @@ class Score:
         """Update an athlete's score."""
         self.points = points
         print("Score updated successfully.")
+
+    def reset_score(self):
+        """Reset the athlete's score to zero."""
+        self.points = 0
+        print("Score reset to zero.")
 
     def display_score(self, athlete_name=None):
         """Display score information."""
